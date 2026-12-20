@@ -1,0 +1,45 @@
+@page "/login"
+@using System.ComponentModel.DataAnnotations
+@using MedHom.Web.Components.Shared
+@inject NavigationManager Navegacion
+
+<PageTitle>Iniciar sesión · MedHom</PageTitle>
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h4 mb-3">Iniciar sesión</h1>
+                <div class="alert alert-dark py-2">
+                    Prototipo: la autenticación es simulada. Se implementará con ASP.NET Core Identity (HU-01).
+                </div>
+
+                <EditForm Model="modelo" OnValidSubmit="Entrar" FormName="login">
+                    <DataAnnotationsValidator />
+                    <CampoTexto Etiqueta="Correo" Tipo="email" Requerido="true" Placeholder="admin@medhom.test"
+                                @bind-Value="modelo.Correo" />
+                    <CampoTexto Etiqueta="Contraseña" Tipo="password" Requerido="true"
+                                @bind-Value="modelo.Password" />
+                    <BotonPrimario>Entrar</BotonPrimario>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private readonly LoginModelo modelo = new();
+
+    private void Entrar() => Navegacion.NavigateTo("");
+
+    private class LoginModelo
+    {
+        [Required(ErrorMessage = "El correo es obligatorio.")]
+        [EmailAddress(ErrorMessage = "Correo no válido.")]
+        public string? Correo { get; set; }
+
+        [Required(ErrorMessage = "La contraseña es obligatoria.")]
+        [MinLength(6, ErrorMessage = "Mínimo 6 caracteres.")]
+        public string? Password { get; set; }
+    }
+}

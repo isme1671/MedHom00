@@ -1,2 +1,7 @@
 <Solution>
+  <Project Path="src/MedHom.Application/MedHom.Application.csproj" />
+  <Project Path="src/MedHom.Domain/MedHom.Domain.csproj" />
+  <Project Path="src/MedHom.Infrastructure/MedHom.Infrastructure.csproj" />
+  <Project Path="src/MedHom.Web/MedHom.Web.csproj" />
+  <Project Path="tests/MedHom.Tests/MedHom.Tests.csproj" />
 </Solution>

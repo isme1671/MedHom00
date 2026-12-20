@@ -1,0 +1,17 @@
+@using MedHom.Domain.Entities
+
+<div class="card h-100 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h5 class="card-title mb-1">@Paciente.NombreCompleto</h5>
+            <EstadoBadge Activo="Paciente.Activo" />
+        </div>
+        <p class="text-muted mb-1">Cédula: @Paciente.Cedula</p>
+        <p class="mb-2">@Paciente.Edad años · @Paciente.Telefono</p>
+        <a class="btn btn-sm btn-outline-primary" href="pacientes/@Paciente.Id">Ver detalle</a>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Paciente Paciente { get; set; } = default!;
+}

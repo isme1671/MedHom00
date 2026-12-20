@@ -1,0 +1,62 @@
+
+/* === MEDHOM-TEMA: rojo, negro y blanco === */
+:root {
+    --medhom-rojo: #c8102e;
+    --medhom-rojo-oscuro: #a30d25;
+    --medhom-negro: #111111;
+}
+
+body { color: var(--medhom-negro); background-color: #ffffff; }
+h1, h2, h3, h4, h5, h6 { color: var(--medhom-negro); font-weight: 700; }
+
+a, .btn-link { color: var(--medhom-rojo); }
+a:hover, .btn-link:hover { color: var(--medhom-rojo-oscuro); }
+
+.btn-primary {
+    --bs-btn-bg: var(--medhom-rojo);
+    --bs-btn-border-color: var(--medhom-rojo);
+    --bs-btn-hover-bg: var(--medhom-rojo-oscuro);
+    --bs-btn-hover-border-color: var(--medhom-rojo-oscuro);
+    --bs-btn-active-bg: #8a0b20;
+    --bs-btn-active-border-color: #8a0b20;
+    --bs-btn-disabled-bg: var(--medhom-rojo);
+    --bs-btn-disabled-border-color: var(--medhom-rojo);
+    color: #ffffff;
+    background-color: var(--medhom-rojo);
+    border-color: var(--medhom-rojo);
+}
+.btn-primary:hover { background-color: var(--medhom-rojo-oscuro); border-color: var(--medhom-rojo-oscuro); color: #ffffff; }
+
+.btn-outline-primary {
+    --bs-btn-color: var(--medhom-rojo);
+    --bs-btn-border-color: var(--medhom-rojo);
+    --bs-btn-hover-bg: var(--medhom-rojo);
+    --bs-btn-hover-border-color: var(--medhom-rojo);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: var(--medhom-rojo-oscuro);
+    --bs-btn-active-border-color: var(--medhom-rojo-oscuro);
+    --bs-btn-active-color: #ffffff;
+}
+.btn-outline-secondary {
+    --bs-btn-color: var(--medhom-negro);
+    --bs-btn-border-color: var(--medhom-negro);
+    --bs-btn-hover-bg: var(--medhom-negro);
+    --bs-btn-hover-border-color: var(--medhom-negro);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: var(--medhom-negro);
+    --bs-btn-active-border-color: var(--medhom-negro);
+    --bs-btn-active-color: #ffffff;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem rgba(200, 16, 46, 0.45);
+}
+.form-control:focus, .form-select:focus { border-color: var(--medhom-rojo); }
+
+.card { border: 1px solid #e3e3e3; border-top: 4px solid var(--medhom-rojo); }
+.display-6 { color: var(--medhom-rojo); font-weight: 700; }
+dt { color: var(--medhom-negro); }
+
+.valid.modified:not([type=checkbox]) { outline: 1px solid var(--medhom-negro); }
+.invalid { outline: 1px solid var(--medhom-rojo); }
+.validation-message { color: var(--medhom-rojo); }

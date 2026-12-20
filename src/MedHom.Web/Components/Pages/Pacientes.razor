@@ -1,0 +1,68 @@
+@page "/pacientes"
+@using MedHom.Application.Interfaces
+@using MedHom.Domain.Entities
+@using MedHom.Web.Components.Shared
+@inject IPacienteService Servicio
+
+<PageTitle>Pacientes · MedHom</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Pacientes</h1>
+    <a class="btn btn-primary" href="pacientes/nuevo">Nuevo paciente</a>
+</div>
+
+<input class="form-control mb-2" placeholder="Buscar por nombre, apellido o cédula"
+       @bind="busqueda" @bind:event="oninput" @bind:after="BuscarAsync" />
+
+<div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="inactivos"
+           @bind="mostrarInactivos" @bind:after="BuscarAsync" />
+    <label class="form-check-label" for="inactivos">Mostrar también pacientes inactivos</label>
+</div>
+
+@if (error is not null)
+{
+    <div class="alert alert-danger">@error</div>
+}
+else if (pacientes is null)
+{
+    <p>Cargando...</p>
+}
+else if (pacientes.Count == 0)
+{
+    <div class="alert alert-warning">No se encontraron pacientes.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var p in pacientes)
+        {
+            <div class="col-md-6 col-lg-4">
+                <PacienteCard Paciente="p" />
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private string? busqueda;
+    private bool mostrarInactivos;
+    private string? error;
+    private IReadOnlyList<Paciente>? pacientes;
+
+    protected override async Task OnInitializedAsync() => await BuscarAsync();
+
+    private async Task BuscarAsync()
+    {
+        try
+        {
+            error = null;
+            pacientes = await Servicio.ListarAsync(busqueda, mostrarInactivos);
+        }
+        catch (Exception ex)
+        {
+            pacientes = null;
+            error = ErroresBd.Describir(ex);
+        }
+    }
+}

@@ -1,0 +1,107 @@
+@page "/pacientes/{Id:int}"
+@using MedHom.Application.Interfaces
+@using MedHom.Domain.Entities
+@using MedHom.Web.Components.Shared
+@inject IPacienteService Servicio
+
+<PageTitle>Detalle de paciente · MedHom</PageTitle>
+
+@if (cargando)
+{
+    <p>Cargando...</p>
+}
+else if (errorCarga is not null)
+{
+    <div class="alert alert-danger">@errorCarga</div>
+    <a class="btn btn-outline-secondary" href="pacientes">Volver al listado</a>
+}
+else if (paciente is null)
+{
+    <div class="alert alert-danger">El paciente solicitado no existe.</div>
+    <a class="btn btn-outline-secondary" href="pacientes">Volver al listado</a>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">@paciente.NombreCompleto</h1>
+        <EstadoBadge Activo="paciente.Activo" />
+    </div>
+
+    @if (errorAccion is not null)
+    {
+        <div class="alert alert-danger">@errorAccion</div>
+    }
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Cédula</dt><dd class="col-sm-9">@paciente.Cedula</dd>
+                <dt class="col-sm-3">Fecha de nacimiento</dt><dd class="col-sm-9">@paciente.FechaNacimiento.ToString("dd/MM/yyyy") (@paciente.Edad años)</dd>
+                <dt class="col-sm-3">Sexo</dt><dd class="col-sm-9">@(paciente.Sexo ?? "No indicado")</dd>
+                <dt class="col-sm-3">Teléfono</dt><dd class="col-sm-9">@paciente.Telefono</dd>
+                <dt class="col-sm-3">Correo</dt><dd class="col-sm-9">@(paciente.Correo ?? "No indicado")</dd>
+                <dt class="col-sm-3">Dirección</dt><dd class="col-sm-9">@(paciente.Direccion ?? "No indicada")</dd>
+                <dt class="col-sm-3">Registrado el</dt><dd class="col-sm-9">@paciente.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+        </div>
+    </div>
+
+    @if (confirmando)
+    {
+        <div class="alert alert-warning d-flex justify-content-between align-items-center">
+            <span>¿Seguro que desea @(paciente.Activo ? "desactivar" : "reactivar") a este paciente?</span>
+            <span class="d-flex gap-2">
+                <button class="btn btn-sm btn-dark" @onclick="CambiarEstadoAsync">Sí, confirmar</button>
+                <button class="btn btn-sm btn-outline-secondary" @onclick="() => confirmando = false">Cancelar</button>
+            </span>
+        </div>
+    }
+
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="pacientes/@paciente.Id/editar">Editar</a>
+        <button class="btn @(paciente.Activo ? "btn-outline-danger" : "btn-outline-dark")" @onclick="() => confirmando = true">
+            @(paciente.Activo ? "Desactivar" : "Reactivar")
+        </button>
+        <a class="btn btn-outline-secondary" href="pacientes">Volver al listado</a>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Paciente? paciente;
+    private bool cargando = true;
+    private bool confirmando;
+    private string? errorCarga;
+    private string? errorAccion;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        cargando = true;
+        errorCarga = null;
+        try
+        {
+            paciente = await Servicio.ObtenerAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            errorCarga = ErroresBd.Describir(ex);
+        }
+        cargando = false;
+    }
+
+    private async Task CambiarEstadoAsync()
+    {
+        errorAccion = null;
+        try
+        {
+            await Servicio.CambiarEstadoAsync(Id, !paciente!.Activo);
+            paciente = await Servicio.ObtenerAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            errorAccion = ex is InvalidOperationException ? ex.Message : ErroresBd.Describir(ex);
+        }
+        confirmando = false;
+    }
+}
