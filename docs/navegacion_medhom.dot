@@ -1,0 +1,28 @@
+digraph Nav {
+  rankdir=TB; nodesep=0.4; ranksep=0.6; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#dff0ea", color="#2a7f62", margin="0.15,0.1"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  login   [label="Iniciar sesión\n/login"];
+  panel   [label="Panel principal\n/"];
+  lista   [label="Listado de pacientes\n/pacientes"];
+  detalle [label="Detalle de paciente\n/pacientes/{id}"];
+  nuevo   [label="Registro de paciente\n(formulario)\n/pacientes/nuevo", fillcolor="#fde9d9", color="#b5532b"];
+
+  medicos [label="Médicos y\nespecialidades\n(HU-10)", style="rounded,dashed", fillcolor="#f2f2f2", color="#888888", fontcolor="#666666"];
+  citas   [label="Citas\n(HU-13)", style="rounded,dashed", fillcolor="#f2f2f2", color="#888888", fontcolor="#666666"];
+  hc      [label="Historia clínica\n(HU-19)", style="rounded,dashed", fillcolor="#f2f2f2", color="#888888", fontcolor="#666666"];
+
+  login -> panel   [label="Entrar"];
+  panel -> lista   [label="Menú / botón"];
+  panel -> nuevo   [label="Menú / botón"];
+  lista -> detalle [label="Ver detalle"];
+  lista -> nuevo   [label="Nuevo paciente"];
+  nuevo -> detalle [label="Guardar"];
+  nuevo -> lista   [label="Cancelar"];
+  detalle -> lista [label="Volver"];
+  panel -> login   [label="Cerrar sesión (barra superior)", style=dotted, constraint=false];
+  detalle -> citas [style=dashed, color="#888888", label="próximamente"];
+  panel -> medicos [style=dashed, color="#888888"];
+  citas -> hc      [style=dashed, color="#888888"];
+}

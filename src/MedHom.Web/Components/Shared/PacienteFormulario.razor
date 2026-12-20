@@ -1,0 +1,52 @@
+@using MedHom.Application.DTOs
+
+<EditForm Model="Modelo" OnValidSubmit="Enviar" FormName="@NombreFormulario">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="text-danger" />
+
+    <div class="row">
+        <div class="col-md-6"><CampoTexto Etiqueta="Cédula" Requerido="true" Placeholder="000-0000000-0" @bind-Value="Modelo.Cedula" /></div>
+        <div class="col-md-6"><CampoTexto Etiqueta="Teléfono" Requerido="true" Placeholder="809-555-0100" @bind-Value="Modelo.Telefono" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"><CampoTexto Etiqueta="Nombres" Requerido="true" @bind-Value="Modelo.Nombres" /></div>
+        <div class="col-md-6"><CampoTexto Etiqueta="Apellidos" Requerido="true" @bind-Value="Modelo.Apellidos" /></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label" for="fecha">Fecha de nacimiento <span class="text-danger">*</span></label>
+                <InputDate id="fecha" class="form-control" @bind-Value="Modelo.FechaNacimiento" />
+                <ValidationMessage For="() => Modelo.FechaNacimiento" />
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label" for="sexo">Sexo</label>
+                <InputSelect id="sexo" class="form-select" @bind-Value="Modelo.Sexo">
+                    <option value="">No indicar</option>
+                    <option value="F">Femenino</option>
+                    <option value="M">Masculino</option>
+                </InputSelect>
+            </div>
+        </div>
+    </div>
+    <CampoTexto Etiqueta="Correo" Tipo="email" @bind-Value="Modelo.Correo" />
+    <CampoTexto Etiqueta="Dirección" @bind-Value="Modelo.Direccion" />
+
+    <div class="d-flex gap-2">
+        <BotonPrimario Deshabilitado="Guardando">@TextoBoton</BotonPrimario>
+        <a class="btn btn-outline-secondary" href="@UrlCancelar">Cancelar</a>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired] public PacienteFormDto Modelo { get; set; } = default!;
+    [Parameter, EditorRequired] public EventCallback OnGuardar { get; set; }
+    [Parameter] public string TextoBoton { get; set; } = "Guardar paciente";
+    [Parameter] public bool Guardando { get; set; }
+    [Parameter] public string UrlCancelar { get; set; } = "pacientes";
+    [Parameter] public string NombreFormulario { get; set; } = "paciente";
+
+    private Task Enviar() => OnGuardar.InvokeAsync();
+}

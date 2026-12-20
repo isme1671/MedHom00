@@ -1,0 +1,96 @@
+@page "/pacientes/{Id:int}/editar"
+@using MedHom.Application.DTOs
+@using MedHom.Application.Interfaces
+@using MedHom.Web.Components.Shared
+@inject IPacienteService Servicio
+@inject NavigationManager Navegacion
+
+<PageTitle>Editar paciente · MedHom</PageTitle>
+
+@if (cargando)
+{
+    <p>Cargando...</p>
+}
+else if (errorCarga is not null)
+{
+    <div class="alert alert-danger">@errorCarga</div>
+    <a class="btn btn-outline-secondary" href="pacientes">Volver al listado</a>
+}
+else if (modelo is null)
+{
+    <div class="alert alert-danger">El paciente solicitado no existe.</div>
+    <a class="btn btn-outline-secondary" href="pacientes">Volver al listado</a>
+}
+else
+{
+    <h1 class="h3 mb-3">Editar paciente</h1>
+
+    @if (error is not null)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <PacienteFormulario Modelo="modelo" OnGuardar="GuardarAsync" Guardando="guardando"
+                        TextoBoton="Guardar cambios" UrlCancelar="@UrlDetalle" NombreFormulario="editar-paciente" />
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PacienteFormDto? modelo;
+    private bool cargando = true;
+    private bool guardando;
+    private string? error;
+    private string? errorCarga;
+
+    private string UrlDetalle => $"pacientes/{Id}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        cargando = true;
+        errorCarga = null;
+        try
+        {
+            var p = await Servicio.ObtenerAsync(Id);
+            modelo = p is null ? null : new PacienteFormDto
+            {
+                Cedula = p.Cedula,
+                Nombres = p.Nombres,
+                Apellidos = p.Apellidos,
+                FechaNacimiento = p.FechaNacimiento,
+                Sexo = p.Sexo,
+                Telefono = p.Telefono,
+                Correo = p.Correo,
+                Direccion = p.Direccion,
+            };
+        }
+        catch (Exception ex)
+        {
+            errorCarga = ErroresBd.Describir(ex);
+        }
+        cargando = false;
+    }
+
+    private async Task GuardarAsync()
+    {
+        guardando = true;
+        error = null;
+        try
+        {
+            await Servicio.ActualizarAsync(Id, modelo!);
+            Navegacion.NavigateTo(UrlDetalle);
+        }
+        catch (InvalidOperationException ex)
+        {
+            error = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            error = ErroresBd.Describir(ex);
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+}

@@ -1,0 +1,47 @@
+@page "/pacientes/nuevo"
+@using MedHom.Application.DTOs
+@using MedHom.Application.Interfaces
+@using MedHom.Web.Components.Shared
+@inject IPacienteService Servicio
+@inject NavigationManager Navegacion
+
+<PageTitle>Nuevo paciente · MedHom</PageTitle>
+
+<h1 class="h3 mb-3">Registrar paciente</h1>
+
+@if (error is not null)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<PacienteFormulario Modelo="modelo" OnGuardar="GuardarAsync" Guardando="guardando"
+                    TextoBoton="Guardar paciente" UrlCancelar="pacientes" NombreFormulario="nuevo-paciente" />
+
+@code {
+    private readonly PacienteFormDto modelo = new();
+    private string? error;
+    private bool guardando;
+
+    private async Task GuardarAsync()
+    {
+        guardando = true;
+        error = null;
+        try
+        {
+            var creado = await Servicio.CrearAsync(modelo);
+            Navegacion.NavigateTo($"pacientes/{creado.Id}");
+        }
+        catch (InvalidOperationException ex)
+        {
+            error = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            error = ErroresBd.Describir(ex);
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+}

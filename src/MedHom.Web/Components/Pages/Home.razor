@@ -1,7 +1,51 @@
-﻿@page "/"
+@page "/"
+@using MedHom.Application.Interfaces
+@using MedHom.Web.Components.Shared
+@inject IPacienteService Servicio
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Panel principal · MedHom</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1 class="h3 mb-3">Panel principal</h1>
+<p class="text-muted">MedHom — los datos de esta pantalla se leen desde la base de datos MySQL.</p>
 
-Welcome to your new app.
+@if (error is not null)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <div class="display-6">@(total?.ToString() ?? "—")</div>
+                <p class="mb-2">Pacientes activos</p>
+                <a class="btn btn-primary" href="pacientes">Ir a pacientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <p class="mt-3 mb-3">Registrar un nuevo paciente</p>
+                <a class="btn btn-outline-primary" href="pacientes/nuevo">Nuevo paciente</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private int? total;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            total = (await Servicio.ListarAsync()).Count;
+        }
+        catch (Exception ex)
+        {
+            error = ErroresBd.Describir(ex);
+        }
+    }
+}
