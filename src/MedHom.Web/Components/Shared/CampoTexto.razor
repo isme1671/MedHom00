@@ -3,11 +3,21 @@
 <div class="mb-3">
     <label class="form-label" for="@Id">
         @Etiqueta
-        @if (Requerido) { <span class="text-danger">*</span> }
+        @if (Requerido)
+        {
+            <span class="text-danger">*</span>
+        }
     </label>
-    <InputText id="@Id" type="@Tipo" class="form-control" placeholder="@Placeholder"
-               Value="Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" />
-    <ValidationMessage For="ValueExpression" />
+
+    <InputText id="@Id"
+               type="@Tipo"
+               class="form-control"
+               placeholder="@Placeholder"
+               Value="@Value"
+               ValueChanged="@ValueChanged"
+               ValueExpression="@ValueExpression" />
+
+    <ValidationMessage For="@ValueExpression" />
 </div>
 
 @code {
@@ -16,7 +26,13 @@
     [Parameter] public string Tipo { get; set; } = "text";
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public bool Requerido { get; set; }
+
     [Parameter] public string? Value { get; set; }
-    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
-    [Parameter] public Expression<Func<string?>>? ValueExpression { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> ValueChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<string?>>? ValueExpression { get; set; }
 }
+
