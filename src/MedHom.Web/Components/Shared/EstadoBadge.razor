@@ -1,0 +1,8 @@
+<span class="badge @Clase">@Texto</span>
+
+@code {
+    [Parameter] public bool Activo { get; set; } = true;
+
+    private string Texto => Activo ? "Activo" : "Inactivo";
+    private string Clase => Activo ? "text-bg-dark" : "text-bg-danger";
+}

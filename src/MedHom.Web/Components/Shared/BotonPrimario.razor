@@ -1,0 +1,8 @@
+<button type="@Tipo" class="btn btn-primary" disabled="@Deshabilitado" @onclick="OnClick">@ChildContent</button>
+
+@code {
+    [Parameter] public string Tipo { get; set; } = "submit";
+    [Parameter] public bool Deshabilitado { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

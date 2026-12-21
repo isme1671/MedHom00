@@ -1,6 +1,9 @@
-using MedHom.Web.Components;
+﻿using MedHom.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
+var cadenaConexion = builder.Configuration.GetConnectionString("MedHom")
+    ?? throw new InvalidOperationException("Falta la cadena de conexiÃ³n 'MedHom'. Ejecuta configurar-conexion.ps1");
+MedHom.Infrastructure.DependencyInjection.AddMedHomInfrastructure(builder.Services, cadenaConexion);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -25,3 +28,6 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+
+
+
